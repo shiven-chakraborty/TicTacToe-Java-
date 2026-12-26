@@ -1,4 +1,6 @@
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.*;
 
 
@@ -15,7 +17,7 @@ public class TicTacToe
         JButton[][] board = new JButton[3][3];
 
         String playerX = "X";
-        String playerY = "Y";
+        String playerO = "O";
         String currentPlayer = playerX;
 
         TicTacToe()
@@ -56,7 +58,17 @@ public class TicTacToe
                     tile.setFont(new Font("Arial",Font.BOLD,120));
                     tile.setFocusable(false);
 
-                    
+                    tile.addActionListener(new ActionListener()
+                {
+                    public void actionPerformed(ActionEvent e) 
+                    {
+                        JButton tile = (JButton) e.getSource();
+                        tile.setText(currentPlayer);
+
+                        currentPlayer = currentPlayer == playerX ? playerO : playerX;
+                        textLabel.setText(currentPlayer + "'s turn");
+                    }
+                });                    
                 }
             }
 
